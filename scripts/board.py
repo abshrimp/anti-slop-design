@@ -55,8 +55,8 @@ def build_board(manifest, output):
         label = esc(item.get("label", path.name))
         blocks.append(
             f'<figure><figcaption><b>{esc(item["role"])}</b> · {label}</figcaption>'
-            f'<a href="{uri}" target="_blank" rel="noopener"><img src="{uri}" alt="{label}"></a>'
-            f'<p>{esc(item.get("source", ""))}</p><p>{esc(item.get("notes", ""))}</p></figure>'
+            f'<img src="{uri}" alt="{label}">'
+            f'<p>{esc(item["path"])}</p><p>{esc(item.get("source", ""))}</p><p>{esc(item.get("notes", ""))}</p></figure>'
         )
     page = (
         '<!doctype html><html lang="en"><meta charset="utf-8">'
@@ -66,7 +66,7 @@ def build_board(manifest, output):
         'main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:20px}'
         'figure{margin:0;min-width:0}figcaption{padding:8px 0}img{width:100%;height:auto;display:block;'
         'border:1px solid #bbb;box-sizing:border-box}p{overflow-wrap:anywhere;margin:6px 0}'
-        'small{display:block;margin-bottom:18px}a:focus-visible{outline:3px solid #005fcc}</style>'
+        'small{display:block;margin-bottom:18px}</style>'
         f'<h1>{title}</h1><small>Local evidence board. Open original image files at full size for detail. '
         'Contains embedded images; do not publish without permission.</small><main>'
         + "".join(blocks) + "</main></html>"
