@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.0.0] - 2026-12-04
+
+- Replace the long core workflow with reference-first visual design, a measurable contract, and a locked visual target before production implementation.
+- Require actual viewed images where tooling permits, select one primary anchor, and separate visual fidelity, craft and functional verification.
+- Split detailed craft, reference discovery, review and research into on-demand reference files.
+- Add an optional offline screenshot comparison board generator using Python's standard library.
+- Add regression cases for visual drift and a clean but generic action-first panel. Comparative v3 generation remains untested.
+- Keep the same skill name and MIT license. Install the complete directory, not SKILL.md alone.
+
 ## [2.0.0] - 2026-12-03
 
 - Reworked the workflow into seven evidence-based design and verification gates (G0–G6).
