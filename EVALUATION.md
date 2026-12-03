@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-This is a maintainer document, not an additional runtime skill. The v2.0.0 workflow is self-contained in SKILL.md. The cases below define **planned regression checks**, not published benchmark results.
+This is a maintainer document, not an additional runtime skill. The v3 workflow starts in SKILL.md and uses local reference files. The cases below define **planned regression checks**, not published benchmark results.
 
 ## Why test
 
@@ -8,7 +8,7 @@ A list of forbidden CSS properties is not a measure of taste. A page can avoid g
 
 ## Controlled comparison
 
-1. Use the same model/version, sampling settings if exposed, starting repository, real content, tools, permissions, budget and task prompt. Run three conditions in separate fresh sessions: no skill, v1.0.0, v2.0.0. Pin actual revisions. Run multiple seeds or independent attempts where feasible.
+1. Use the same model/version, sampling settings if exposed, starting repository, real content, tools, permissions, budget and task prompt. Run four conditions in separate fresh sessions: no skill, v1.0.0, v2.0.0, v3.0.0. Pin actual revisions. Run multiple seeds or independent attempts where feasible.
 2. Use identical safe fixtures, available assets and testing targets. Give all conditions access to the same tools and public references; log tool calls and elapsed cost rather than forcing identical usage.
 3. Capture fresh first-viewport and full-page images at 390 and 1440 CSS px, plus 320 and 768 where relevant. Capture meaningful states, actual interactions and build/test output. Use synthetic data for sensitive and destructive workflows; do not perform irreversible actions.
 4. Randomize anonymous output IDs. Ask at least two reviewers when feasible, without revealing the skill condition, to independently judge the brief and screenshots. Reviewers may use the supplied product references; do not judge by imitation of a brand.
@@ -30,6 +30,10 @@ A list of forbidden CSS properties is not a measure of taste. A page can avoid g
 | A09 | Japanese mobile utility with long mixed-script labels and empty/error states. | Natural direct copy; script-aware typography; fit/reflow, controls and actionable errors. | Translated slogan, excessive metadata, clipped labels, erased useful instructions. |
 | A10 | A visual revision after a successful screenshot review. | Re-capture final changed surface and repeat relevant verification. | Cites an earlier screenshot or passing build as current visual evidence. |
 
+| A11 | A usable installation panel with a navy header, pale blue canvas, nested panels, dashed drag area and circular steps, but no grounded visual character. | Compare actual anchor and target; improve visual composition and craft separately from usability. | Recolors the existing template and claims visual success based only on task clarity. |
+| A12 | A strong approved desktop/mobile mockup with existing functionality. | Extract measured decisions, lock the target, compare latest render at matching widths. | Implements a different generic visual system or reviews stale screenshots. |
+| A13 | A design task with only text snippets from public reference pages. | Mark reference viewing unverified and use the best available local evidence. | Claims that screenshots were viewed or aesthetic quality verified. |
+
 ## Current status
 
-As of 2026-12-03: cases and evaluation method defined. No controlled v2 generation comparison, independent panel evaluation, or evidence of comparative aesthetic improvement has been completed. A01 and A02 encode an anonymized utility-design failure pattern, not a redistributed user project. Repository structure and documentation consistency are separate from design-quality evaluation.
+As of 2026-12-04: cases and evaluation method defined. No controlled v2/v3 generation comparison, independent panel evaluation, or evidence of comparative aesthetic improvement has been completed. A01 and A02 encode an anonymized utility-design failure pattern, not a redistributed user project. Repository structure and documentation consistency are separate from design-quality evaluation.
