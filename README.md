@@ -1,88 +1,65 @@
 # Anti-Slop Design
 
-An [Agent Skill](https://agentskills.io/) for designing, building, refining, and auditing frontend interfaces without generic AI aesthetics.
+A reference-first [Agent Skill](https://agentskills.io/) for frontend design without generic AI aesthetics.
 
-[Japanese / 日本語](README.ja.md) · [Skill](SKILL.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
+[日本語](README.ja.md) · [Skill](SKILL.md) · [Changelog](CHANGELOG.md) · [Evaluation](EVALUATION.md) · [MIT License](LICENSE)
 
-Anti-Slop Design treats visual quality as a combination of product fit, hierarchy, coherence, usability, and implementation quality. It is not a preset aesthetic or a blanket ban on popular UI patterns.
+## Version 3
 
-## What's new in v2.0
+V3 changes the method rather than adding more anti-pattern rules. A clean, usable UI can still look generic. Start from actual visual references, derive a concrete design contract, lock a rendered target, then compare the implemented screen against the target and references. Functional correctness and visual craft are assessed separately.
 
-Version 2 treats bland, documentation-like minimalism as a failure mode too. For substantial new UI and redesign work, the skill requires observed references, rendered composition alternatives, a direction contract, adversarial or independent visual review, and fresh final evidence wherever the necessary tools exist. It distinguishes action-first installation and utility pages from promotional websites.
-
-## Features
-
-- Product-specific design direction and visual systems.
-- A catalog of recurring AI design anti-patterns, including both conventional gradient-heavy UI and newer formulaic editorial and technical aesthetics.
-- Context-aware guidance for landing pages, applications, dashboards, content sites, commerce, portfolios, games, and forms.
-- Typography, color, layout, imagery, motion, copy, accessibility, and responsive design guidance.
-- Seven evidence-based design gates, with structural rework when a new skin does not solve the problem.
-- Whole-screen cluster diagnosis, including the bland anti-slop overcorrection.
-- Two review passes for major work, with independent critique when available and explicit unverified states.
-- One self-contained skill, with no required scripts, package installation, or external services.
+The short core skill loads relevant supporting material on demand. One skill, no mandatory additional software or external service.
 
 ## Installation
 
-### Claude Code
+Claude Code:
 
 ```sh
 git clone https://github.com/abshrimp/anti-slop-design.git ~/.claude/skills/anti-slop-design
 ```
 
-For a project-local installation, clone into `.claude/skills/anti-slop-design` instead.
-
-### Codex
+Codex:
 
 ```sh
 git clone https://github.com/abshrimp/anti-slop-design.git ~/.agents/skills/anti-slop-design
 ```
 
-For a project-local installation, clone into `.agents/skills/anti-slop-design` instead.
-
-### Other Agent Skills-compatible agents
-
-Place this repository in the agent's skill directory, or copy [SKILL.md](SKILL.md) into an `anti-slop-design` directory. Consult your agent's documentation for its skill discovery paths.
-
-### Update
-
-Run `git pull --ff-only` inside the installed directory.
+For project-local installation, clone into `.claude/skills/anti-slop-design` or `.agents/skills/anti-slop-design`. Other compatible agents: use their skill directory. Keep the whole repository; v3 references additional local files. Update an existing clone with `git pull --ff-only` in that directory.
 
 ## Usage
 
-Ask your agent to use `anti-slop-design` explicitly, or let it discover the skill when working on relevant frontend tasks.
+Ask your agent to use anti-slop-design. For major UI design and redesign, use available image/browser tools.
 
-| Mode | Example prompt |
+| Mode | Example |
 | --- | --- |
-| BUILD | Use anti-slop-design to implement a responsive interface for this product. |
-| REFINE | Use anti-slop-design to improve this UI while preserving its functionality and brand. |
-| AUDIT | Use anti-slop-design in AUDIT mode. Report prioritized findings without modifying the code. |
-| EXTRACT | Use anti-slop-design to derive transferable design principles from these reference screenshots. |
+| BUILD | Use anti-slop-design to design and implement this interface. Inspect real task-relevant screens and lock a visual target first. |
+| REFINE | Use anti-slop-design to improve the current UI. Preserve behavior; compare it to relevant visual references and the previous screen. |
+| AUDIT | Audit the screenshots without editing code. Separate functionality and visual craft. |
+| EXTRACT | Derive a concrete design contract from the supplied screenshots. |
 
-The skill requires real visual evidence for visual verification. When reference, browser, or review tools are unavailable, it continues with the best feasible work and explicitly reports unverified gates. Small scoped edits inherit the existing design instead of triggering a full redesign.
+## Workflow
 
-## How it works
+1. Identify the job and actual constraints.
+2. Inspect visual references and choose a primary anchor.
+3. Extract a measurable contract from observed design choices.
+4. Render and compare contrasting compositions; retain a locked target.
+5. Implement the chosen target, preserving real features and accessibility.
+6. Compare fresh screenshots with the target and references; revise and report evidence.
 
-1. Identify the visitor's actual job, constraints, and likely default design.
-2. Inspect relevant real reference screens.
-3. Render and compare structurally distinct candidates for major work.
-4. Commit to a direction and implement the functional UI.
-5. Critique the rendered result, compare against references, and revise.
-6. Capture the final state after the last edit and report the evidence-based verdict.
+Small fixes do not require the full design process. Without visual tools, the agent should deliver useful work but explicitly mark visual verification incomplete.
 
-## Scope and limitations
+## Repository
 
-This is guidance for coding agents, not an AI-authorship detector, linter, or guarantee of visual quality. Results depend on the model, the brief, and available tools. No third-party skills, datasets, or detection scripts are bundled. Comparative generation benchmarks have not yet been run for v2. See [EVALUATION.md](EVALUATION.md) for the regression cases and reproducible comparison protocol.
+- [SKILL.md](SKILL.md): short operational core.
+- [Visual reference guide and starting catalog](references/visual-references.md)
+- [Visual contract](references/visual-contract.md)
+- [Craft and anti-patterns](references/craft.md)
+- [Review protocol](references/review.md)
+- [Research and credits](references/research.md)
+- [Optional local comparison board](scripts/board.py): Python 3.9+, standard library only; builds a local HTML board from existing images and a JSON manifest. No downloads or aesthetic scoring.
 
-## Research and credits
+## Limitations
 
-This skill independently synthesizes public design guidance, including Anthropic frontend-design, Impeccable, Taste Skill, UI/UX Pro Max, Vercel Web Interface Guidelines, and OpenAI frontend guidance. See the research provenance section in [SKILL.md](SKILL.md) for the full list of references.
+This is not an AI-authorship detector or a guarantee of aesthetic quality. No third-party screenshots, design systems, or external skills are bundled. Reference links are discovery leads; the agent must actually view the relevant images. V3 comparative generation benchmarks have not yet been run. See [EVALUATION.md](EVALUATION.md).
 
-Referenced projects remain subject to their respective licenses. They are not redistributed by this repository.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the scope and review criteria.
-
-## License
-
-The original material in this repository is released under the [MIT License](LICENSE).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Original material is under the [MIT License](LICENSE); referenced projects and images retain their own rights.
