@@ -6,13 +6,19 @@ An [Agent Skill](https://agentskills.io/) for designing, building, refining, and
 
 Anti-Slop Design treats visual quality as a combination of product fit, hierarchy, coherence, usability, and implementation quality. It is not a preset aesthetic or a blanket ban on popular UI patterns.
 
+## What's new in v2.0
+
+Version 2 treats bland, documentation-like minimalism as a failure mode too. For substantial new UI and redesign work, the skill requires observed references, rendered composition alternatives, a direction contract, adversarial or independent visual review, and fresh final evidence wherever the necessary tools exist. It distinguishes action-first installation and utility pages from promotional websites.
+
 ## Features
 
 - Product-specific design direction and visual systems.
 - A catalog of recurring AI design anti-patterns, including both conventional gradient-heavy UI and newer formulaic editorial and technical aesthetics.
 - Context-aware guidance for landing pages, applications, dashboards, content sites, commerce, portfolios, games, and forms.
 - Typography, color, layout, imagery, motion, copy, accessibility, and responsive design guidance.
-- A render–inspect–revise workflow with prioritized findings and honest verification.
+- Seven evidence-based design gates, with structural rework when a new skin does not solve the problem.
+- Whole-screen cluster diagnosis, including the bland anti-slop overcorrection.
+- Two review passes for major work, with independent critique when available and explicit unverified states.
 - One self-contained skill, with no required scripts, package installation, or external services.
 
 ## Installation
@@ -52,19 +58,20 @@ Ask your agent to use `anti-slop-design` explicitly, or let it discover the skil
 | AUDIT | Use anti-slop-design in AUDIT mode. Report prioritized findings without modifying the code. |
 | EXTRACT | Use anti-slop-design to derive transferable design principles from these reference screenshots. |
 
-The skill adapts to available tools. Browser screenshots and interaction checks are encouraged where supported; it must not claim tests it cannot perform.
+The skill requires real visual evidence for visual verification. When reference, browser, or review tools are unavailable, it continues with the best feasible work and explicitly reports unverified gates. Small scoped edits inherit the existing design instead of triggering a full redesign.
 
 ## How it works
 
-1. Understand the audience, actual content, primary task, and existing product.
-2. Choose a design direction appropriate to the context rather than a generic template.
-3. Establish consistent visual rules and implement real interactions.
-4. Inspect the rendered UI, review anti-patterns and usability, and fix issues.
-5. Report the verification performed and any limitations.
+1. Identify the visitor's actual job, constraints, and likely default design.
+2. Inspect relevant real reference screens.
+3. Render and compare structurally distinct candidates for major work.
+4. Commit to a direction and implement the functional UI.
+5. Critique the rendered result, compare against references, and revise.
+6. Capture the final state after the last edit and report the evidence-based verdict.
 
 ## Scope and limitations
 
-This is guidance for coding agents, not an AI-authorship detector, linter, or guarantee of visual quality. Results depend on the model, the brief, and available tools. No third-party skills, datasets, or detection scripts are bundled. Comparative generation benchmarks have not yet been published.
+This is guidance for coding agents, not an AI-authorship detector, linter, or guarantee of visual quality. Results depend on the model, the brief, and available tools. No third-party skills, datasets, or detection scripts are bundled. Comparative generation benchmarks have not yet been run for v2. See [EVALUATION.md](EVALUATION.md) for the regression cases and reproducible comparison protocol.
 
 ## Research and credits
 
