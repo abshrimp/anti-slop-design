@@ -22,4 +22,4 @@ Keep the skill self-contained and useful across models, frameworks, and product 
 - Documentation and version metadata remain consistent.
 - Any empirical claim is supported; report what was actually tested and what remains unverified.
 
-For behavioral changes, include example prompts and, when practical, before/after screenshots or reproducible evaluation results. Submit changes via a pull request.
+For behavioral changes, add or update a case in [EVALUATION.md](EVALUATION.md), and when practical include before/after screenshots or reproducible evaluation results. Never mark an unexecuted generation comparison as passing. Submit changes via a pull request.
